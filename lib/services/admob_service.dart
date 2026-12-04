@@ -7,7 +7,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import '../core/constants/admob_config.dart';
 import '../core/constants/app_remote_config.dart';
 
-/// Google AdMob — Android only.
+/// Google AdMob for Android and iOS.
 abstract final class AdMobService {
   static bool _initialized = false;
   static bool _isLoadingInterstitial = false;
@@ -18,7 +18,7 @@ abstract final class AdMobService {
   static final ValueNotifier<bool> bannerVisibleListenable =
       ValueNotifier<bool>(false);
 
-  static bool get isSupported => !kIsWeb && Platform.isAndroid;
+  static bool get isSupported => AdMobConfig.isSupportedPlatform;
 
   static bool get isRewardedReady => _rewardedAd != null;
 

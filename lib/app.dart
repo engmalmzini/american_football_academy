@@ -18,6 +18,7 @@ import 'providers/training_provider.dart';
 import 'services/admob_service.dart';
 import 'services/exercise_video_service.dart';
 import 'services/fcm_service.dart';
+import 'services/ios_ad_privacy_service.dart';
 
 class GridironApp extends ConsumerStatefulWidget {
   const GridironApp({super.key});
@@ -40,9 +41,10 @@ class _GridironAppState extends ConsumerState<GridironApp>
       final lang = ref.read(localeProvider).languageCode;
       await FcmService.syncLanguageTopic(lang);
       if (!AppRemoteConfig.adsEnabled || AppRemoteConfig.appDisabled) return;
+      await IosAdPrivacyService.prepareIfNeeded();
       await Future<void>.delayed(const Duration(milliseconds: 800));
       if (!mounted) return;
-      AdMobService.initialize();
+      await AdMobService.initialize();
     });
   }
 

@@ -75,7 +75,9 @@
 	<string>We need camera access so you can take a profile photo or attach a photo to a post.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>We need microphone access if you record a video for a community post.</string>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>We use your device identifier to show more relevant ads and to help keep the app free.</string>
 	<key>GADApplicationIdentifier</key>
-	<string>ca-app-pub-4744876074298605~9658003670</string>
+	<string>ca-app-pub-4744876074298605~6696732175</string>
 </dict>
 </plist>

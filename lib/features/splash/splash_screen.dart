@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../l10n/app_localizations.dart';
-import '../../services/admob_service.dart';
 import '../../services/local_training_progress_service.dart';
 
 class SplashScreen extends ConsumerStatefulWidget {
@@ -23,7 +22,6 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   }
 
   Future<void> _initAndNavigate() async {
-    await AdMobService.initialize();
     await Future.delayed(const Duration(milliseconds: 2000));
 
     final service = LocalTrainingProgressService();

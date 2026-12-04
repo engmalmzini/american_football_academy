@@ -31,9 +31,13 @@ workflows:
       - name: Get Flutter packages
         script: |
           flutter pub get
+          flutter precache --ios
       - name: Install CocoaPods
         script: |
-          cd ios && pod install
+          cd ios
+          rm -rf Pods Podfile.lock
+          pod repo update
+          pod install --repo-update
       - name: Flutter build IPA
         script: |
           set -e
@@ -69,9 +73,15 @@ workflows:
       cocoapods: default
     scripts:
       - name: Get Flutter packages
-        script: flutter pub get
+        script: |
+          flutter pub get
+          flutter precache --ios
       - name: Install CocoaPods
-        script: cd ios && pod install
+        script: |
+          cd ios
+          rm -rf Pods Podfile.lock
+          pod repo update
+          pod install --repo-update
       - name: Build iOS (no codesign)
         script: |
           flutter build ios --release --no-codesign
