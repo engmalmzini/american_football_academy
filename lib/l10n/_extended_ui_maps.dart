@@ -6,6 +6,8 @@ class ExtendedUiMaps {
     'splashTagline': 'طوّر مهاراتك كل يوم',
     'haveAccountLogin': 'لديك حساب؟ سجّل دخولك',
     'continueWithGoogle': 'المتابعة مع Google',
+    'continueWithApple': 'المتابعة مع Apple',
+    'appleSignInFailed': 'تعذّر تسجيل الدخول عبر Apple. حاول مجدداً.',
     'orDivider': 'أو',
     'savePositionAndStart': 'اختيار المركز والبدء',
     'positionQuizHint':
@@ -412,6 +414,8 @@ class ExtendedUiMaps {
     'splashTagline': 'Improve your skills every day',
     'haveAccountLogin': 'Have an account? Sign in',
     'continueWithGoogle': 'Continue with Google',
+    'continueWithApple': 'Continue with Apple',
+    'appleSignInFailed': 'Apple sign-in failed. Please try again.',
     'orDivider': 'or',
     'savePositionAndStart': 'Choose position & start',
     'positionQuizHint':

@@ -1,18 +1,17 @@
-/// بيانات دخول الأدمن — غيّر كلمة المرور قبل النشر.
+import 'package:flutter/foundation.dart';
+
+/// صلاحيات الأدمن — بدون كلمات مرور في التطبيق.
+/// الحساب يُدار من Firebase Authentication فقط.
 abstract final class AdminConfig {
   static const String username = 'acadima_admin';
-  static const String password = 'Acadima@Admin2026';
 
   /// حساب الأدمن الأساسي — يسجّل بجوجل مثل أي مستخدم، ثم يظهر زر لوحة التحكم.
   static const String googleAdminEmail = 'n0599437261@gmail.com';
 
-  /// حساب Firebase احتياطي (اسم المستخدم acadima_admin).
+  /// حساب Firebase احتياطي (اسم المستخدم acadima_admin). أنشئه في Console.
   static const String firebaseEmail = 'acadima.admin@footballacadime.app';
 
   static const String localSessionToken = '__local_admin_session__';
-
-  /// الكود السري في مربع بحث الشاشة البيضاء لفتح لوحة التحكم.
-  static const String accessCode = 'acadima05975';
 
   static const String configCollection = 'gridiron_app_config';
   static const String configDocId = 'settings';
@@ -25,10 +24,14 @@ abstract final class AdminConfig {
   }
 }
 
+/// كود الشاشة المخفية يعمل في وضع التطوير فقط، لا يُشحن في نسخة المتجر.
 bool isAdminAccessCode(String input) {
+  if (kReleaseMode) return false;
   final cleaned = input
       .trim()
       .replaceAll(RegExp(r'[\u200e\u200f\u202a-\u202e]'), '')
       .toLowerCase();
-  return cleaned == AdminConfig.accessCode.toLowerCase();
+  const debugCode = String.fromEnvironment('ADMIN_DEBUG_CODE');
+  if (debugCode.isEmpty) return false;
+  return cleaned == debugCode.toLowerCase();
 }

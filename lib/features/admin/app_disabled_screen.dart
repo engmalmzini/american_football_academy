@@ -4,9 +4,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/constants/admin_config.dart';
 import '../../l10n/app_localizations.dart';
+import '../../providers/auth_provider.dart';
 import '../../providers/locale_provider.dart';
+import '../auth/widgets/google_sign_in_button.dart';
 import '../settings/widgets/settings_search_bar.dart';
 import 'admin_access.dart';
+import 'admin_remote_controls_screen.dart';
 
 /// شاشة بيضاء لجميع المستخدمين عند تفعيل إيقاف التطبيق — مع مربع بحث يبدو كإعدادات.
 class AppDisabledScreen extends ConsumerStatefulWidget {
@@ -47,6 +50,23 @@ class _AppDisabledScreenState extends ConsumerState<AppDisabledScreen> {
   }
 
   void _onSearchSubmitted(String value) => _tryAdminAccess(value);
+
+  Future<void> _signInAdminWithGoogle() async {
+    try {
+      final result = await ref.read(authServiceProvider).signInWithGoogle();
+      if (!mounted || result == null) return;
+      if (result.profile.isAdmin ||
+          AdminConfig.isPrivilegedEmail(result.profile.email)) {
+        _navigatorKey.currentState?.push<void>(
+          MaterialPageRoute(
+            builder: (_) => const AdminRemoteControlsScreen(),
+          ),
+        );
+      }
+    } catch (e, st) {
+      debugPrint('Disabled-screen admin Google sign-in failed: $e\n$st');
+    }
+  }
 
   void _clearSearch() {
     _searchController.clear();
@@ -133,6 +153,10 @@ class _AppDisabledScreenState extends ConsumerState<AppDisabledScreen> {
                 onSubmitted: _onSearchSubmitted,
                 onClear: _clearSearch,
                 lightStyle: true,
+              ),
+              const SizedBox(height: 24),
+              GoogleSignInButton(
+                onPressed: _signInAdminWithGoogle,
               ),
               if (isSearching)
                 Padding(

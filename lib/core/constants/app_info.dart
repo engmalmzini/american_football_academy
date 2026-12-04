@@ -3,7 +3,7 @@ class AppInfo {
 
   static const String appNameEn = 'Gridiron Academy: Football Training';
   static const String appNameAr = 'Gridiron Academy – أكاديمية كرة القدم الأمريكية';
-  static const String appVersion = '1.0.0';
+  static const String appVersion = '1.0.1';
   static const String supportEmail = 'mhmdahmdalmzyny1@gmail.com';
 
   static const String contactPhone = '+970595189225';

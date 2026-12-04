@@ -549,6 +549,8 @@ class AppLocalizations {
   String get splashTagline => _t('splashTagline');
   String get haveAccountLogin => _t('haveAccountLogin');
   String get continueWithGoogle => _t('continueWithGoogle');
+  String get continueWithApple => _t('continueWithApple');
+  String get appleSignInFailed => _t('appleSignInFailed');
   String get orDivider => _t('orDivider');
   String get savePositionAndStart => _t('savePositionAndStart');
   String get positionQuizHint => _t('positionQuizHint');

@@ -10,8 +10,10 @@ import '../../l10n/app_localizations.dart';
 import '../../providers/admin_session_provider.dart';
 import '../../providers/auth_provider.dart';
 import '../../services/admin_api_service.dart';
+import 'apple_sign_in_flow.dart';
 import 'google_sign_in_flow.dart';
 import 'guest_posts_claim_flow.dart';
+import 'widgets/apple_sign_in_button.dart';
 import 'widgets/google_sign_in_button.dart';
 import 'widgets/auth_terms_consent_text.dart';
 import '../shared/widgets/gradient_scaffold.dart';
@@ -108,6 +110,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   Future<void> _loginWithGoogle() {
     return runGoogleSignInFlow(
+      ref: ref,
+      context: context,
+      setLoading: (v) => setState(() => _isLoading = v),
+      setError: (msg) => setState(() => _errorMessage = msg),
+    );
+  }
+
+  Future<void> _loginWithApple() {
+    return runAppleSignInFlow(
       ref: ref,
       context: context,
       setLoading: (v) => setState(() => _isLoading = v),
@@ -233,6 +244,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 isLoading: _isLoading,
                 onPressed: _loginWithGoogle,
               ),
+              if (AppleSignInButton.isSupported) ...[
+                const SizedBox(height: 12),
+                AppleSignInButton(
+                  isLoading: _isLoading,
+                  onPressed: _loginWithApple,
+                ),
+              ],
             ],
           ),
         ),

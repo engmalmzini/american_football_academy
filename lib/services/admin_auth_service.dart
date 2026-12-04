@@ -59,9 +59,6 @@ class AdminAuthService {
     if (!_isAdminUsername(username)) {
       throw AdminApiException('not_admin');
     }
-    if (password != AdminConfig.password) {
-      throw AdminApiException('invalid_credentials');
-    }
 
     await _ensureFirebaseAdmin(password);
 
@@ -72,12 +69,6 @@ class AdminAuthService {
       await _api.saveToken(AdminConfig.localSessionToken);
       await _setMode(AdminSessionMode.firebase);
     }
-  }
-
-  bool _isMissingAdminAccount(FirebaseAuthException e) {
-    return e.code == 'user-not-found' ||
-        e.code == 'invalid-credential' ||
-        e.code == 'INVALID_LOGIN_CREDENTIALS';
   }
 
   Future<void> _ensureFirebaseAdmin(String password) async {
@@ -97,20 +88,8 @@ class AdminAuthService {
       if (auth.currentUser?.email?.toLowerCase() != email.toLowerCase()) {
         await signIn();
       }
-    } on FirebaseAuthException catch (e) {
-      if (!_isMissingAdminAccount(e)) rethrow;
-      try {
-        await auth.createUserWithEmailAndPassword(
-          email: email,
-          password: password,
-        );
-      } on FirebaseAuthException catch (createError) {
-        if (createError.code == 'email-already-in-use') {
-          await signIn();
-        } else {
-          rethrow;
-        }
-      }
+    } on FirebaseAuthException {
+      rethrow;
     }
 
     final user = auth.currentUser;

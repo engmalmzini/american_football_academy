@@ -9,8 +9,10 @@ import '../../l10n/app_localizations.dart';
 import '../../models/user_model.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/training_provider.dart';
+import 'apple_sign_in_flow.dart';
 import 'google_sign_in_flow.dart';
 import 'guest_posts_claim_flow.dart';
+import 'widgets/apple_sign_in_button.dart';
 import 'widgets/google_sign_in_button.dart';
 import 'widgets/auth_terms_consent_text.dart';
 import '../shared/widgets/gradient_scaffold.dart';
@@ -141,6 +143,15 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
 
   Future<void> _registerWithGoogle() {
     return runGoogleSignInFlow(
+      ref: ref,
+      context: context,
+      setLoading: (v) => setState(() => _isLoading = v),
+      setError: (msg) => setState(() => _errorMessage = msg),
+    );
+  }
+
+  Future<void> _registerWithApple() {
+    return runAppleSignInFlow(
       ref: ref,
       context: context,
       setLoading: (v) => setState(() => _isLoading = v),
@@ -379,6 +390,13 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 isLoading: _isLoading,
                 onPressed: _registerWithGoogle,
               ),
+              if (AppleSignInButton.isSupported) ...[
+                const SizedBox(height: 12),
+                AppleSignInButton(
+                  isLoading: _isLoading,
+                  onPressed: _registerWithApple,
+                ),
+              ],
             ],
           ),
         ),

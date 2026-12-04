@@ -48,20 +48,24 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyAyKaj3i0Eh6DI_rkXVqVPfqzou2pMH4jg',
-    appId: 'YOUR_IOS_APP_ID',
+    apiKey: 'AIzaSyCxTgvK2G5pbS1S4N06tNgYyrB9SNlyDxk',
+    appId: '1:189532921999:ios:5ef513efa6231ccbaa50fa',
     messagingSenderId: '189532921999',
     projectId: 'gridironacademyfootball',
     storageBucket: 'gridironacademyfootball.firebasestorage.app',
+    iosClientId:
+        '189532921999-bcrfa5v2l818v68to01ama7r6k0f9aib.apps.googleusercontent.com',
     iosBundleId: 'com.engalmzinifes.americanFootballAcademy',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyAyKaj3i0Eh6DI_rkXVqVPfqzou2pMH4jg',
-    appId: 'YOUR_IOS_APP_ID',
+    apiKey: 'AIzaSyCxTgvK2G5pbS1S4N06tNgYyrB9SNlyDxk',
+    appId: '1:189532921999:ios:5ef513efa6231ccbaa50fa',
     messagingSenderId: '189532921999',
     projectId: 'gridironacademyfootball',
     storageBucket: 'gridironacademyfootball.firebasestorage.app',
+    iosClientId:
+        '189532921999-bcrfa5v2l818v68to01ama7r6k0f9aib.apps.googleusercontent.com',
     iosBundleId: 'com.engalmzinifes.americanFootballAcademy',
   );
 
