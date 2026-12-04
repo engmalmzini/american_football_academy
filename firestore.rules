@@ -1,0 +1,238 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdminEmail() {
+      return isSignedIn() && (
+        request.auth.token.email == 'n0599437261@gmail.com'
+        || request.auth.token.email == 'acadima.admin@footballacadime.app'
+      );
+    }
+
+    function isAdmin() {
+      return isAdminEmail()
+        || (
+          isSignedIn()
+          && exists(/databases/$(database)/documents/gridiron_users/$(request.auth.uid))
+          && get(/databases/$(database)/documents/gridiron_users/$(request.auth.uid))
+              .data.get('isAdmin', false) == true
+        );
+    }
+
+    // يجب أن يطابق استعلام التطبيق حرفياً:
+    // where isPublished == true && isDeleted == false
+    function isPublicFeedPost() {
+      return resource.data.isPublished == true
+        && resource.data.isDeleted == false;
+    }
+
+    match /gridiron_users/{userId} {
+      allow read: if true;
+      allow create: if isSignedIn() && request.auth.uid == userId;
+      allow update: if isOwner(userId)
+                    || isAdmin()
+                    || (isSignedIn()
+                        && request.resource.data.diff(resource.data)
+                            .affectedKeys()
+                            .hasOnly(['followersCount']));
+      allow delete: if isAdmin();
+
+      match /training_progress/{dayId} {
+        allow read: if isOwner(userId);
+        allow write: if isOwner(userId);
+      }
+
+      match /followers/{followerId} {
+        allow read: if true;
+        allow create: if isSignedIn() && request.auth.uid == followerId;
+        allow delete: if isSignedIn() && request.auth.uid == followerId;
+      }
+
+      match /following/{targetId} {
+        allow read: if true;
+        allow create: if isSignedIn() && request.auth.uid == userId;
+        allow delete: if isSignedIn() && request.auth.uid == userId;
+      }
+
+      match /fcm_tokens/{tokenId} {
+        allow read: if isOwner(userId);
+        allow create, update, delete: if isOwner(userId);
+      }
+    }
+
+    match /gridiron_posts/{postId} {
+      function userGuestDeviceId() {
+        return isSignedIn()
+          ? get(/databases/$(database)/documents/gridiron_users/$(request.auth.uid))
+              .data.get('guestDeviceId', '')
+          : '';
+      }
+
+      function deviceOwnsGuestPost() {
+        return isSignedIn()
+          && resource.data.authorUid == null
+          && resource.data.guestDeviceId != null
+          && resource.data.guestDeviceId == userGuestDeviceId();
+      }
+
+      function isClaimingOwnGuestPost() {
+        return deviceOwnsGuestPost()
+          && request.resource.data.authorUid == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly([
+                'authorUid',
+                'authorUsername',
+                'authorPhotoUrl',
+                'guestName',
+                'guestRank',
+                'guestDeviceId'
+              ]);
+      }
+
+      function postContentHasLinks(content) {
+        return content.matches('.*://.*')
+          || content.matches('.*[wW][wW][wW]\\..*')
+          || content.matches('.*\\.(com|net|org|io|co|me|app|shop|link|tv|xyz|online|site)(/|\\s|$).*')
+          || content.matches('.*\\.(com|net|org|io|co|me|app|shop|link|tv|xyz|online|site)$');
+      }
+
+      function postContentIsClean(content) {
+        return content is string && !postContentHasLinks(content);
+      }
+
+      // قراءة عامة للمنشورات حتى يعمل استعلام المجتمع بدون فهرس وبدون get().
+      allow read: if true;
+
+      allow create: if request.resource.data.isDeleted == false
+                    && postContentIsClean(request.resource.data.content)
+                    && (
+                      request.resource.data.isPublished == true
+                      || (isAdminEmail() && request.resource.data.isPublished == false)
+                    );
+
+      allow update: if isAdmin()
+                    || (isSignedIn()
+                        && resource.data.authorUid == request.auth.uid
+                        && postContentIsClean(request.resource.data.content))
+                    || isClaimingOwnGuestPost()
+                    || (deviceOwnsGuestPost()
+                        && request.resource.data.diff(resource.data).affectedKeys()
+                            .hasOnly(['content'])
+                        && postContentIsClean(request.resource.data.content))
+                    || request.resource.data.diff(resource.data).affectedKeys()
+                        .hasOnly(['likesCount', 'commentsCount']);
+
+      allow delete: if isAdmin();
+
+      match /comments/{commentId} {
+        allow read: if true;
+        allow create: if request.resource.data.content is string
+                      && request.resource.data.content.size() > 0
+                      && request.resource.data.postId is string;
+        allow update: if isAdmin()
+                      || (isSignedIn() && resource.data.authorUid == request.auth.uid)
+                      || request.resource.data.diff(resource.data).affectedKeys()
+                          .hasOnly(['likesCount']);
+        allow delete: if isAdmin()
+                      || (isSignedIn() && resource.data.authorUid == request.auth.uid);
+
+        match /likes/{likeId} {
+          allow read: if true;
+          allow create: if isSignedIn() && request.auth.uid == likeId;
+          allow delete: if isSignedIn() && request.auth.uid == likeId;
+        }
+      }
+
+      match /likes/{likeId} {
+        allow read: if true;
+        allow create: if isSignedIn() && request.auth.uid == likeId;
+        allow delete: if isSignedIn() && request.auth.uid == likeId;
+      }
+    }
+
+    match /gridiron_admin_queue/{postId} {
+      allow read, delete: if isAdmin();
+      allow create: if isSignedIn()
+                    && request.resource.data.postId is string
+                    && request.resource.data.reason is string
+                    && request.resource.data.reason.size() > 0
+                    && request.resource.data.reason.size() < 300
+                    && request.resource.data.status == 'pending';
+      allow update: if isAdmin()
+                    || (
+                      isSignedIn()
+                      && request.resource.data.postId == resource.data.postId
+                      && request.resource.data.status == 'pending'
+                      && request.resource.data.reason is string
+                      && request.resource.data.reason.size() > 0
+                      && request.resource.data.reason.size() < 300
+                    );
+    }
+
+    match /gridiron_post_reports/{reportId} {
+      allow create: if isSignedIn()
+                    && request.resource.data.reporterUid == request.auth.uid
+                    && request.resource.data.postId is string
+                    && request.resource.data.reason is string
+                    && request.resource.data.reason.size() > 0
+                    && request.resource.data.reason.size() < 300
+                    && request.resource.data.status == 'pending';
+      allow update: if isAdmin()
+                    || (
+                      isSignedIn()
+                      && resource.data.reporterUid == request.auth.uid
+                      && request.resource.data.reporterUid == request.auth.uid
+                      && request.resource.data.postId == resource.data.postId
+                    );
+      allow read, delete: if isAdmin()
+                          || (isSignedIn()
+                              && resource.data.reporterUid == request.auth.uid);
+    }
+
+    match /gridiron_reported_accounts/{uid} {
+      allow read, write: if isAdmin();
+    }
+
+    match /gridiron_app_config/{docId} {
+      allow read: if true;
+      allow write: if isAdmin()
+        && (!('adsEnabled' in request.resource.data)
+            || request.resource.data.adsEnabled is bool)
+        && (!('appDisabled' in request.resource.data)
+            || request.resource.data.appDisabled is bool);
+    }
+
+    match /gridiron_rating_assessments/{id} {
+      allow read: if isAdmin()
+                  || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow create: if isSignedIn()
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.status == 'submitted';
+      allow update, delete: if isAdmin();
+    }
+
+    match /gridiron_video_playback_errors/{docId} {
+      allow create: if request.resource.data.keys().hasAll([
+                        'videoCode', 'stage', 'reason', 'createdAt'
+                      ])
+                    && request.resource.data.videoCode is string
+                    && request.resource.data.videoCode.size() > 0
+                    && request.resource.data.videoCode.size() < 64
+                    && request.resource.data.stage is string
+                    && request.resource.data.stage.size() < 64
+                    && request.resource.data.reason is string
+                    && request.resource.data.reason.size() > 0
+                    && request.resource.data.reason.size() < 2000;
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}

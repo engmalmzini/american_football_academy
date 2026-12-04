@@ -1,0 +1,86 @@
+═══════════════════════════════════════════
+Google Play Listing — English
+(Compliant with Google Play Metadata policy)
+═══════════════════════════════════════════
+
+■ App name in Play Console (30 characters max)
+───────────────────────────────────────────
+American Football Training
+(26 characters)
+Note: Play Console title max is 30 characters. This title matches how people search. The in-app name Gridiron Academy can stay inside the app.
+
+■ Short description (80 characters max) — paste this
+───────────────────────────────────────────
+American football training by position: 30-day plan, videos and community
+(73 characters)
+
+■ Full description (3852 characters; limit 4000) — paste this
+───────────────────────────────────────────
+Gridiron Academy is an American football training app for flag football and tackle football. Follow a structured 30-day program with position-specific drills, instructional videos, progress tracking, and a player community.
+
+Choose your format and position, then open a daily session that matches that role. Quarterback work is not the same as receiver work, and line play is not the same as return work. The app keeps those paths separate so practice time stays useful.
+
+Flag football or tackle football
+
+Flag football training focuses on throwing, catching, route running, speed, agility, and flag pulling, without heavy contact drills. Tackle football training keeps skill-position work and adds tracks for the offensive line and defensive line. You can change format later in settings.
+
+Position-specific American football drills
+
+Pick the position you play, or take a short in-app quiz if you are still deciding:
+- Quarterback: grip, snaps, drops, and throwing on the move
+- Wide receiver and tight end: stems, breaks, catching, and finishing upfield
+- Running back: ball security, handoffs, fakes, and acceleration
+- Offensive line: stance, snap fundamentals, and pocket protection
+- Defensive line and linebacker: pursuit, leverage, and gap or flag work
+- Cornerback and safety: backpedal, break on the ball, and coverage footwork
+- Kicker and return specialist: approach, fielding, and open-field movement
+- Shared athletic track: warmup, agility, and conditioning for every position
+
+Each drill includes coaching cues, common mistakes, and safety notes.
+
+The 30-day training program
+
+Open a 30-day calendar and complete one session at a time. A typical day combines warmup, position drills, agility or conditioning, and video so you can see footwork, hand placement, and timing.
+
+Set your level to beginner, intermediate, or advanced. Progress is saved per format, position, and level, so switching roles does not erase finished work. A progress view shows completed days and your place in the current cycle. You can reset the plan when you want a new 30-day cycle.
+
+Instructional videos
+
+Training videos show each movement at a controlled pace. Some are available immediately in the app. Additional videos download in the background when needed.
+
+Progress, ranks, and profile
+
+Completing training days earns rank points. Ranks move from Beginner to Amateur, Intermediate, Professional, and Star. Your profile can show your username, photo, position, rank, and posts as a record of consistent practice.
+
+Player community
+
+Share your own training photos and videos, ask questions, follow other players, and use likes and comments. Start as a guest, or create an account and sign in with email or Google. Community content is reviewed to help protect copyright and keep a respectful space. Post only material you created. Do not upload official broadcast game footage.
+
+Languages
+
+The app supports Arabic and English, plus 13 additional languages.
+
+Who it is for
+
+- New American football players learning stance, throwing, catching, and footwork
+- Flag football athletes who want a daily plan they can repeat
+- School and amateur players looking for extra position work
+- Players building football-specific agility, speed, and throwing mechanics
+
+Independent training app
+
+Gridiron Academy is an educational training app. It is not affiliated with, endorsed by, or connected to any professional league, college conference, club, or team. Completing drills does not guarantee athletic results or team selection. Follow the safety notes in each exercise, use a clear space, and stop if you feel pain.
+
+Privacy and account options are available in the app, including a way to request account deletion.
+
+Choose flag or tackle, pick your American football position, follow the 30-day plan, and practice with video-backed drills made for the gridiron.
+───────────────────────────────────────────
+Google Play policy compliance notes (do not paste this block):
+- No ranking claims (#1, best, top, featured)
+- No keyword lists or repeated word dumps
+- No download CTAs (download now, install today)
+- No unverifiable user counts or testimonials
+- No guaranteed results, medical claims, or league affiliation
+- No NFL / NCAA / team trademarks
+- Description matches real app features only
+- Short description is not copied as the opening of the full description

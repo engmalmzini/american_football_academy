@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Gridiron Academy — أكاديمية كرة القدم الأمريكية. تدريب يومي، برنامج 30 يوماً، ومجتمع اللاعبين." />
+  <title>Gridiron Academy — أكاديمية كرة القدم الأمريكية</title>
+  <style>
+    :root {
+      --bg: #0b111e;
+      --card: #141d2e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #ffd700;
+      --accent2: #d4af37;
+      --border: #2b3a55;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, "Arabic Typesetting", Arial, sans-serif;
+      background: linear-gradient(160deg, #070b14 0%, #0b111e 45%, #141d2e 100%);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 24px 16px 48px;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    .lang-toggle {
+      position: fixed;
+      top: 16px;
+      inset-inline-end: 16px;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-toggle:hover { border-color: var(--accent); }
+    .lang-toggle svg { width: 20px; height: 20px; fill: var(--accent); }
+    .hero-banner {
+      background: linear-gradient(135deg, #0b111e 0%, #1e2a40 50%, #d4af37 160%);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 18px;
+      padding: 36px 24px;
+      margin: 8px 0 18px;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(212, 175, 55, 0.18);
+    }
+    .hero-banner h1 { margin: 0 0 6px; font-size: 1.7rem; color: #fff; }
+    .hero-banner .en { margin: 0 0 14px; color: var(--accent); font-weight: 700; }
+    .hero-banner p { margin: 0; color: rgba(255,255,255,0.82); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    h2 { margin: 0 0 10px; font-size: 1.1rem; color: var(--accent2); }
+    p, li { color: var(--muted); }
+    ul { margin: 0; padding-inline-start: 22px; }
+    li { margin-bottom: 8px; }
+    a { color: var(--accent); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 8px; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #0b111e;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 12px 18px;
+      border-radius: 999px;
+    }
+    .btn.ghost {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent2);
+    }
+    .meta { font-size: 0.9rem; color: var(--muted); }
+    footer { margin-top: 24px; text-align: center; color: var(--muted); font-size: 0.85rem; }
+    [hidden] { display: none !important; }
+    html[dir="ltr"] body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+  </style>
+</head>
+<body>
+  <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch language">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.93 9h-3.18a15.3 15.3 0 0 0-1.16-4.02A8.03 8.03 0 0 1 19.93 11zM12 4c.88 1.24 1.52 2.85 1.86 5H10.14C10.48 6.85 11.12 5.24 12 4zM8.41 6.98A15.3 15.3 0 0 0 7.25 11H4.07a8.03 8.03 0 0 1 4.34-4.02zM4.07 13h3.18c.26 1.4.68 2.76 1.16 4.02A8.03 8.03 0 0 1 4.07 13zm5.07 7.02c-.88-1.24-1.52-2.85-1.86-5h3.72c-.34 2.15-.98 3.76-1.86 5zm5.52 0a15.3 15.3 0 0 0 1.16-4.02h3.18a8.03 8.03 0 0 1-4.34 4.02zM16.75 13H19.93a8.03 8.03 0 0 1-4.34 4.02 15.3 15.3 0 0 0-1.16-4.02z"/>
+    </svg>
+    <span id="langToggleLabel">English</span>
+  </button>
+
+  <div class="wrap">
+    <div id="content-ar">
+      <div class="hero-banner">
+        <h1>أكاديمية كرة القدم الأمريكية</h1>
+        <p class="en">Gridiron Academy: Football Training</p>
+        <p>تدريب يومي حسب مركزك، برنامج 30 يوماً، ومجتمع اللاعبين.</p>
+      </div>
+
+      <div class="card">
+        <h2>عن التطبيق</h2>
+        <ul>
+          <li>تمارين فيديو للمراكز: QB، WR، RB، TE، OL، DL، LB، DB، K</li>
+          <li>برنامج تدريب لـ 30 يوماً مع تتبّع التقدم والرتب</li>
+          <li>مجتمع للمنشورات والتعليقات والإعجابات</li>
+          <li>حساب ضيف أو تسجيل عبر Google</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>روابط مهمة لمتجر Google Play</h2>
+        <div class="actions">
+          <a class="btn" href="delete-account.html">حذف الحساب والبيانات</a>
+          <a class="btn ghost" href="privacy-policy.html">سياسة الخصوصية</a>
+        </div>
+      </div>
+
+      <div class="card meta">
+        <p><strong>المطوّر:</strong> المهندس محمد المزيني</p>
+        <p><strong>البريد:</strong> <a href="mailto:mhmdahmdalmzyny1@gmail.com">mhmdahmdalmzyny1@gmail.com</a></p>
+        <p><strong>الهاتف:</strong> +970 595 189 225</p>
+        <p><strong>الحزمة:</strong> com.engalmzinifes.americanFootballAcademy</p>
+      </div>
+
+      <footer>
+        © 2026 Gridiron Academy · المهندس محمد المزيني
+      </footer>
+    </div>
+
+    <div id="content-en" hidden>
+      <div class="hero-banner">
+        <h1>Gridiron Academy: Football Training</h1>
+        <p class="en">أكاديمية كرة القدم الأمريكية</p>
+        <p>Daily position training, a 30-day program, and a players community.</p>
+      </div>
+
+      <div class="card">
+        <h2>About the app</h2>
+        <ul>
+          <li>Video drills by position: QB, WR, RB, TE, OL, DL, LB, DB, K</li>
+          <li>30-day training program with progress tracking and ranks</li>
+          <li>Community feed for posts, comments, and likes</li>
+          <li>Guest mode or Google sign-in</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Google Play required links</h2>
+        <div class="actions">
+          <a class="btn" href="delete-account.html">Account &amp; data deletion</a>
+          <a class="btn ghost" href="privacy-policy.html">Privacy policy</a>
+        </div>
+      </div>
+
+      <div class="card meta">
+        <p><strong>Developer:</strong> Eng. Mohammed Al-Mazini</p>
+        <p><strong>Email:</strong> <a href="mailto:mhmdahmdalmzyny1@gmail.com">mhmdahmdalmzyny1@gmail.com</a></p>
+        <p><strong>Phone:</strong> +970 595 189 225</p>
+        <p><strong>Package:</strong> com.engalmzinifes.americanFootballAcademy</p>
+      </div>
+
+      <footer>
+        © 2026 Gridiron Academy · Eng. Mohammed Al-Mazini
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'gridiron_site_lang';
+      var html = document.documentElement;
+      var contentEn = document.getElementById('content-en');
+      var contentAr = document.getElementById('content-ar');
+      var toggle = document.getElementById('langToggle');
+      var toggleLabel = document.getElementById('langToggleLabel');
+      var titles = {
+        ar: 'Gridiron Academy — أكاديمية كرة القدم الأمريكية',
+        en: 'Gridiron Academy: Football Training'
+      };
+      function setLang(lang) {
+        var isAr = lang === 'ar';
+        html.lang = lang;
+        html.dir = isAr ? 'rtl' : 'ltr';
+        contentEn.hidden = isAr;
+        contentAr.hidden = !isAr;
+        toggleLabel.textContent = isAr ? 'English' : 'العربية';
+        document.title = titles[lang];
+        try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+      }
+      toggle.addEventListener('click', function () {
+        setLang(html.lang === 'ar' ? 'en' : 'ar');
+      });
+      var saved = null;
+      try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+      setLang(saved === 'en' ? 'en' : 'ar');
+    })();
+  </script>
+</body>
+</html>

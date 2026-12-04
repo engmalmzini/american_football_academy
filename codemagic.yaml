@@ -1,0 +1,80 @@
+# Codemagic — 500 free macOS M2 minutes / month on a personal account.
+# https://codemagic.io  |  https://codemagic.io/pricing/
+#
+# After connecting this repo:
+# 1. Use a personal (not team) account so the free minutes apply.
+# 2. Teams > Integrations: add App Store Connect API key, name it "codemagic".
+# 3. For Android signing, upload the Play keystore in Code signing identities
+#    and set ANDROID_KEYSTORE in the yaml if you enable android-release.
+# 4. Create the iOS app in App Store Connect with bundle id:
+#    com.engalmzinifes.americanFootballAcademy
+
+workflows:
+  ios-release:
+    name: iOS App Store
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: codemagic
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.engalmzinifes.americanFootballAcademy
+      vars:
+        BUNDLE_ID: com.engalmzinifes.americanFootballAcademy
+    scripts:
+      - name: Set up code signing
+        script: xcode-project use-profiles
+      - name: Get Flutter packages
+        script: |
+          flutter pub get
+      - name: Install CocoaPods
+        script: |
+          cd ios && pod install
+      - name: Flutter build IPA
+        script: |
+          set -e
+          BUILD_NUMBER=$(app-store-connect get-latest-testflight-build-number "$BUNDLE_ID" 2>/dev/null || true)
+          if [ -z "$BUILD_NUMBER" ] || [ "$BUILD_NUMBER" = "null" ]; then
+            BUILD_NUMBER=$(app-store-connect get-latest-app-store-build-number "$BUNDLE_ID" 2>/dev/null || true)
+          fi
+          if [ -z "$BUILD_NUMBER" ] || [ "$BUILD_NUMBER" = "null" ]; then
+            BUILD_NUMBER=0
+          fi
+          BUILD_NUMBER=$((BUILD_NUMBER + 1))
+          echo "Using build number $BUILD_NUMBER"
+          flutter build ipa --release \
+            --build-number="$BUILD_NUMBER" \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - flutter_drive.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: false
+
+  ios-unsigned:
+    name: iOS unsigned (no Apple keys yet)
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Get Flutter packages
+        script: flutter pub get
+      - name: Install CocoaPods
+        script: cd ios && pod install
+      - name: Build iOS (no codesign)
+        script: |
+          flutter build ios --release --no-codesign
+    artifacts:
+      - build/ios/iphoneos/*.app
+      - /tmp/xcodebuild_logs/*.log

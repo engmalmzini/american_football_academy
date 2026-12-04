@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "189532921999",
+    "project_id": "gridironacademyfootball",
+    "storage_bucket": "gridironacademyfootball.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:189532921999:android:a08e4281320d7a33aa50fa",
+        "android_client_info": {
+          "package_name": "com.engalmzinifes.americanFootballAcademy"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "189532921999-de1e64lvh29rflrmheqkebbqc45npsag.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.engalmzinifes.americanFootballAcademy",
+            "certificate_hash": "9e054ac351acd3e81b30cc90cfadaa45e96ec065"
+          }
+        },
+        {
+          "client_id": "189532921999-98e4ktevlqs4keihb5pv5iukh30id4p0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAyKaj3i0Eh6DI_rkXVqVPfqzou2pMH4jg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "189532921999-98e4ktevlqs4keihb5pv5iukh30id4p0.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,212 @@
+Privacy Policy - Gridiron Academy: Football Training
+Last Updated: October 30, 2026
+Application Information
+Application Name: Gridiron Academy: Football Training
+Arabic Name: Gridiron Academy – أكاديمية كرة القدم الأمريكية
+Package Name: com.engalmzinifes.americanFootballAcademy
+Developer: Eng. Mohammed Al-Mazini
+Email: mhmdahmdalmzyny1@gmail.com
+Phone: +970 595 189 225
+
+1. Introduction
+Welcome to Gridiron Academy: Football Training.
+This Privacy Policy explains how we collect, use, share, and protect your information when you use our application on Android devices and any future platforms we may support.
+By using the application, you agree to the practices described in this Privacy Policy. If you do not agree, please do not use the application.
+We do not sell your personal data to third parties.
+
+2. About the Application
+Gridiron Academy: Football Training provides:
+Daily American football training plans based on your playing position (QB, WR, RB, TE, OL, DL, LB, DB, K, and related roles).
+Structured 30-day training programs.
+Progress tracking and ranking systems.
+A community where players can post, comment, and interact.
+Guest account access without full registration.
+Registration using email or Google Sign-In.
+Cloud synchronization for training progress.
+Multi-language support.
+Push notifications.
+In-app advertisements.
+Users can start training without creating an account. Some progress data may be stored locally on the device.
+
+3. Information We Collect
+Information You Provide
+We may collect:
+Name
+Username
+Email address
+Profile picture
+Playing position and training plan level
+Training progress and performance data
+Community posts, comments, and reactions
+Photos and videos uploaded by users
+Guest account information such as display name and device identifier
+Information Collected Automatically
+We may automatically collect:
+Firebase identifiers
+Push notification tokens (Firebase Cloud Messaging)
+Advertising ID
+Device type and operating system version
+Device language settings
+Crash reports and diagnostics
+General usage and advertising interaction data
+Information We Do Not Intentionally Collect
+GPS location data
+Contacts information
+Microphone access for core functionality
+Credit card or financial information
+
+4. How We Use Your Information
+We use collected information to:
+Operate and maintain the application.
+Save and synchronize training progress.
+Enable community features and user interactions.
+Protect the application from abuse and fraud.
+Send notifications and updates.
+Display advertisements and measure their performance.
+Improve performance, stability, and user experience.
+
+5. Legal Basis for Processing
+We process data based on:
+Performance of the service you request.
+Your consent.
+Legitimate interests such as security and service improvement.
+Compliance with legal obligations.
+
+6. Data Storage
+Your data may be stored using the following services:
+Accounts and Community Data
+Google Firebase (Authentication and Cloud Firestore)
+Photos and Videos
+Application hosting servers (Hostinger)
+Training Progress
+Locally on your device
+Cloud storage when logged in
+Preferences and Settings
+Stored locally on your device
+Push Notifications
+Firebase Cloud Messaging
+Advertising Data
+Google AdMob
+Your information may be processed on servers located outside your country of residence, including the United States and Europe.
+
+7. Third-Party Services
+We do not sell personal information.
+We may share limited data with the following service providers:
+Google Firebase
+Authentication, database, and cloud services
+Privacy Policy:
+https://firebase.google.com/support/privacy
+Google Sign-In
+User authentication
+Privacy Policy:
+https://policies.google.com/privacy
+Firebase Cloud Messaging
+Push notification services
+Privacy Policy:
+https://firebase.google.com/support/privacy
+Google AdMob
+Advertising network
+Privacy Policy:
+https://policies.google.com/privacy
+Hostinger
+Hosting for user-uploaded media
+Privacy Policy:
+https://www.hostinger.com/legal/privacy-policy
+Community content such as usernames, posts, and comments may be visible to other users within the application.
+
+8. Advertising
+The application contains advertisements that help support the free service.
+Advertising Formats
+Banner Ads
+Interstitial Ads
+Native Ads
+Rewarded Ads
+Advertising Providers
+We use Google AdMob to display advertisements.
+Information Used for Advertising
+Advertising providers may collect:
+Advertising ID
+Device information
+Advertising performance data
+Personalized Advertising Controls
+You can limit personalized advertising through your Android device settings:
+Settings → Google → Ads → Opt out of Ads Personalization
+Disabling personalization does not remove advertisements but may reduce targeted advertising.
+
+9. Push Notifications
+We use Firebase Cloud Messaging to deliver general push notifications.
+Notifications are not tied directly to your account.
+A push notification token may be stored to deliver notifications.
+You may disable notifications at any time through your device settings:
+Apps → Gridiron Academy → Notifications
+
+10. Guest Accounts and Registered Accounts
+Guest Account
+Can be used without providing an email address.
+Some information is stored locally on the device.
+Certain community actions may be associated with a device identifier.
+Registered Account
+Enables cloud synchronization.
+Provides full access to community features.
+Stores account-related data in cloud services.
+
+11. Your Rights
+You have the right to:
+Access your personal information.
+Update your profile information.
+Delete your account.
+Request deletion of personal data.
+Disable notifications.
+Stop using the application at any time.
+Account Deletion Page
+https://tixorat.shop/gridiron/delete-account.html
+We aim to respond to privacy-related requests within 30 days whenever reasonably possible.
+
+12. Data Retention
+We retain account information while your account remains active.
+After account deletion, personal information may be deleted or anonymized within a reasonable period.
+Backup copies may remain temporarily (up to 30 days) before permanent deletion.
+Local training data may remain on your device until the application is removed or progress is reset.
+
+13. Security
+We implement reasonable security measures, including:
+Firebase Security Rules
+Community content moderation
+Encrypted HTTPS connections
+However, no online service can guarantee absolute security.
+
+14. Children's Privacy
+The application is not directed toward children under 13 years of age.
+If we become aware that personal information from a child under 13 has been collected without parental consent, we will take reasonable steps to remove that information.
+Parents or guardians may contact us regarding any concerns.
+
+15. External Links
+The application may contain links to third-party websites or services.
+We are not responsible for the privacy practices of those external services and encourage users to review their privacy policies.
+
+16. Changes to This Privacy Policy
+We may update this Privacy Policy from time to time.
+When significant changes are made:
+The "Last Updated" date will be revised.
+Users may be notified through the application.
+Continued use of the application after updates constitutes acceptance of the revised Privacy Policy.
+
+17. Contact Us
+If you have questions regarding this Privacy Policy or wish to request data deletion, please contact:
+Developer: Eng. Mohammed Al-Mazini
+Email: mhmdahmdalmzyny1@gmail.com
+Phone / WhatsApp: +970 595 189 225
+Account Deletion Page:
+https://tixorat.shop/gridiron/delete-account.html
+Website:
+https://tixorat.shop/gridiron/
+
+18. Summary
+Data Sold: No
+Advertisements: Yes
+Push Notifications: Yes
+GPS Tracking: No
+Account Required: No (Guest and Registered Accounts Supported)
+Account Deletion: Available through the application or deletion page
+
+This Privacy Policy is written in English. In the event of any inconsistency between translations, the English version shall prevail unless otherwise required by applicable law.

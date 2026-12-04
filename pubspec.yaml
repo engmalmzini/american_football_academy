@@ -1,0 +1,81 @@
+name: american_football_academy
+description: "Gridiron Academy: Football Training — أكاديمية كرة القدم الأمريكية"
+publish_to: 'none'
+version: 1.0.1+2
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # Firebase
+  firebase_core: ^3.13.0
+  firebase_auth: ^5.5.2
+  cloud_firestore: ^5.6.6
+  firebase_storage: ^12.4.5
+  google_sign_in: ^6.2.2
+  firebase_messaging: ^15.2.5
+
+  # State Management
+  flutter_riverpod: ^2.6.1
+
+  # Navigation
+  go_router: ^14.8.1
+
+  # UI
+  google_fonts: ^6.2.1
+  cached_network_image: ^3.4.1
+  shimmer: ^3.0.0
+  flutter_animate: ^4.5.2
+
+  # Utilities
+  http: ^1.2.2
+  image_picker: ^1.1.2
+  flutter_image_compress: ^2.4.0
+  video_compress: ^3.1.4
+  path_provider: ^2.1.6
+  gal: ^2.3.0
+  shared_preferences: ^2.5.3
+  intl: ^0.20.2
+  uuid: ^4.5.1
+  timeago: ^3.7.0
+  video_player: ^2.10.0
+  url_launcher: ^6.3.1
+  flutter_local_notifications: ^22.3.0
+
+  # Ads
+  google_mobile_ads: ^5.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.3
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/icon/app_icon.png
+  remove_alpha_ios: true
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon/
+    - assets/images/
+    - assets/videos/f4001.mp4
+    - assets/videos/f4002.mp4
+    - assets/videos/f4003.mp4
+    - assets/videos/f5001.mp4
+    - assets/videos/f5002.mp4
+    - assets/videos/f5003.mp4
+    - assets/videos/f5004.mp4
+    - assets/videos/f5005.mp4
+    - assets/videos/f5006.mp4
+    - assets/videos/f5007.mp4

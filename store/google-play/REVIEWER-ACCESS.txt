@@ -1,0 +1,30 @@
+Play Console — Testing credentials / بيانات الدخول للمراجعة
+
+Name / الاسم:
+Test reviewer account
+
+Username or email / اسم المستخدم أو البريد:
+steartest@gmail.com
+
+Password / كلمة المرور:
+steartest09
+
+Other access information (paste into Play Console) / معلومات أخرى:
+
+How to sign in:
+1. Open the app.
+2. Complete the first-run setup: training format, level, then playing position.
+3. Open Settings (gear icon on the bottom bar).
+4. Tap Login / Sign in.
+5. Enter:
+   Email or username: steartest@gmail.com
+   Password: steartest09
+6. Tap Login.
+
+You can also review training as a guest without signing in. Community posting and cloud profile features require the test account above.
+
+Google Sign-In is optional and is not required for review.
+
+Account deletion: Settings → Delete account / profile.
+Privacy policy: https://tixorat.shop/gridiron/privacy-policy.html
+Account deletion page: https://tixorat.shop/gridiron/delete-account.html
