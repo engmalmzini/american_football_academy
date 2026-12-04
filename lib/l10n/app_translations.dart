@@ -63,8 +63,6 @@ class AppTranslations {
     'googleSignInDeveloperError':
         'إعداد Google غير مكتمل. أضف بصمة SHA-1 في Firebase ثم حمّل google-services.json من جديد.',
     'googleNoEmail': 'حساب Google لا يحتوي على بريد إلكتروني. استخدم طريقة أخرى.',
-    'continueWithApple': 'المتابعة مع Apple',
-    'appleSignInFailed': 'تعذّر تسجيل الدخول عبر Apple. حاول مجدداً.',
     'guestPostsClaimTitle': 'منشوراتك كضيف',
     'guestPostsClaimBody': 'لديك {count} منشورات نُشرت قبل تسجيل الدخول.\n\nهل تريد أن تظهر باسمك وصورتك بدلاً من اسم الضيف؟\nيمكنك تغيير هذا لاحقاً من الإعدادات.',
     'guestPostsClaimYes': 'نعم، باسمي',
@@ -558,8 +556,6 @@ class AppTranslations {
     'googleSignInDeveloperError':
         'Google setup is incomplete. Add your SHA-1 fingerprint in Firebase, then re-download google-services.json.',
     'googleNoEmail': 'Google account has no email. Use another method.',
-    'continueWithApple': 'Continue with Apple',
-    'appleSignInFailed': 'Apple sign-in failed. Please try again.',
     'guestPostsClaimTitle': 'Your guest posts',
     'guestPostsClaimBody': 'You have {count} post(s) published before signing in.\n\nShow them under your name and photo instead of guest?\nYou can change this later in Settings.',
     'guestPostsClaimYes': 'Yes, under my name',
