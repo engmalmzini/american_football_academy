@@ -41,16 +41,28 @@ workflows:
       - name: Flutter build IPA
         script: |
           set -e
-          BUILD_NUMBER=$(app-store-connect get-latest-testflight-build-number "$BUNDLE_ID" 2>/dev/null || true)
-          if [ -z "$BUILD_NUMBER" ] || [ "$BUILD_NUMBER" = "null" ]; then
-            BUILD_NUMBER=$(app-store-connect get-latest-app-store-build-number "$BUNDLE_ID" 2>/dev/null || true)
+          set +e
+          LATEST_RAW=$(app-store-connect get-latest-build-number "$BUNDLE_ID" 2>&1)
+          LOOKUP_STATUS=$?
+          set -e
+          echo "Build number lookup status=$LOOKUP_STATUS"
+          echo "$LATEST_RAW"
+          LATEST=$(printf '%s\n' "$LATEST_RAW" | tail -n 1 | tr -d '[:space:]')
+          case "$LATEST" in
+            ''|*[!0-9]*) LATEST=0 ;;
+          esac
+          PUBSPEC_BUILD=$(sed -n 's/^version:.*+\([0-9][0-9]*\).*/\1/p' pubspec.yaml | head -n 1)
+          case "$PUBSPEC_BUILD" in
+            ''|*[!0-9]*) PUBSPEC_BUILD=0 ;;
+          esac
+          BUILD_NUMBER=$((LATEST + 1))
+          if [ "$PUBSPEC_BUILD" -gt "$BUILD_NUMBER" ]; then
+            BUILD_NUMBER=$PUBSPEC_BUILD
           fi
-          if [ -z "$BUILD_NUMBER" ] || [ "$BUILD_NUMBER" = "null" ]; then
-            BUILD_NUMBER=0
-          fi
-          BUILD_NUMBER=$((BUILD_NUMBER + 1))
+          echo "Latest uploaded build: $LATEST"
           echo "Using build number $BUILD_NUMBER"
           flutter build ipa --release \
+            --build-name=1.0.1 \
             --build-number="$BUILD_NUMBER" \
             --export-options-plist=/Users/builder/export_options.plist
     artifacts:
