@@ -93,6 +93,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         );
       }
     } on FirebaseAuthException catch (e) {
+      if (!mounted) return;
       final l10n = context.l10n;
       setState(() {
         _errorMessage = switch (e.code) {
@@ -102,6 +103,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         };
       });
     } catch (e) {
+      if (!mounted) return;
       setState(() => _errorMessage = context.l10n.invalidCredentials);
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -112,8 +114,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     return runGoogleSignInFlow(
       ref: ref,
       context: context,
-      setLoading: (v) => setState(() => _isLoading = v),
-      setError: (msg) => setState(() => _errorMessage = msg),
+      setLoading: _setLoading,
+      setError: _setError,
     );
   }
 
@@ -121,9 +123,19 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     return runAppleSignInFlow(
       ref: ref,
       context: context,
-      setLoading: (v) => setState(() => _isLoading = v),
-      setError: (msg) => setState(() => _errorMessage = msg),
+      setLoading: _setLoading,
+      setError: _setError,
     );
+  }
+
+  void _setLoading(bool value) {
+    if (!mounted) return;
+    setState(() => _isLoading = value);
+  }
+
+  void _setError(String? message) {
+    if (!mounted) return;
+    setState(() => _errorMessage = message);
   }
 
   @override

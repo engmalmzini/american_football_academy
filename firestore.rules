@@ -220,6 +220,17 @@ service cloud.firestore {
       allow update, delete: if isAdmin();
     }
 
+    match /gridiron_app_errors/{docId} {
+      allow create: if request.resource.data.keys().hasAll([
+                        'reason', 'fatal', 'createdAt'
+                      ])
+                    && request.resource.data.reason is string
+                    && request.resource.data.reason.size() > 0
+                    && request.resource.data.reason.size() < 2000
+                    && request.resource.data.fatal is bool;
+      allow read, update, delete: if isAdmin();
+    }
+
     match /gridiron_video_playback_errors/{docId} {
       allow create: if request.resource.data.keys().hasAll([
                         'videoCode', 'stage', 'reason', 'createdAt'

@@ -84,7 +84,7 @@ Future<bool> ensureParticipationAccess(
 
   if (choice == ParticipationChoice.login) {
     await guestSession.markIntroComplete();
-    context.push('/login');
+    if (context.mounted) context.push('/login');
     return false;
   }
   if (choice != ParticipationChoice.guest) return false;
@@ -94,6 +94,7 @@ Future<bool> ensureParticipationAccess(
 
   final deviceId =
       await ref.read(guestPostServiceProvider).getOrCreateDeviceId();
+  if (!context.mounted) return false;
 
   final created = await _createFirebaseGuest(
     context: context,

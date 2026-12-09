@@ -12,6 +12,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:go_router/go_router.dart';
 
 import '../firebase_options.dart';
+import 'crash_reporter.dart';
 
 /// Topic لإشعارات الأكاديمية العامة (كل المستخدمين).
 const String kFcmTopicAllUsers = 'all_users';
@@ -48,6 +49,7 @@ abstract final class FcmService {
       FlutterLocalNotificationsPlugin();
 
   static bool _initialized = false;
+  static bool _backgroundRegistered = false;
   static Completer<void>? _initCompleter;
   static bool _localReady = false;
 
@@ -269,7 +271,10 @@ abstract final class FcmService {
     _initCompleter = completer;
 
     try {
-      FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+      if (!_backgroundRegistered) {
+        FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+        _backgroundRegistered = true;
+      }
 
       try {
         await _messaging
@@ -346,11 +351,9 @@ abstract final class FcmService {
       }
     } catch (e, st) {
       debugPrint('FCM initialize failed: $e\n$st');
-      if (!completer.isCompleted) {
-        completer.completeError(e, st);
-      }
+      CrashReporter.record(e, st, fatal: false, reason: 'fcm.initialize');
+      if (!completer.isCompleted) completer.complete();
       _initCompleter = null;
-      rethrow;
     }
   }
 

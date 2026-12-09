@@ -4,6 +4,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 
+import '../core/constants/app_info.dart';
+
 /// يسجّل مشاكل تشغيل/تنزيل فيديوهات التمرين فقط في Firestore
 /// المجموعة: `gridiron_video_playback_errors` (قراءة للأدمن).
 class VideoPlaybackErrorLogger {
@@ -51,7 +53,7 @@ class VideoPlaybackErrorLogger {
         'osVersion': Platform.operatingSystemVersion,
         'uid': user?.uid,
         'isAnonymous': user?.isAnonymous,
-        'appVersion': '1.0.6+8',
+        'appVersion': AppInfo.appVersion,
         'clientAt': now.toUtc().toIso8601String(),
         'createdAt': FieldValue.serverTimestamp(),
         if (stackTrace != null)

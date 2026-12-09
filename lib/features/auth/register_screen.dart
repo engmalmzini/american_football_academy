@@ -135,6 +135,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
         await _navigateAfterRegistration();
       }
     } catch (e) {
+      if (!mounted) return;
       setState(() => _errorMessage = l10n.registerFailed(e.toString()));
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -145,8 +146,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     return runGoogleSignInFlow(
       ref: ref,
       context: context,
-      setLoading: (v) => setState(() => _isLoading = v),
-      setError: (msg) => setState(() => _errorMessage = msg),
+      setLoading: _setLoading,
+      setError: _setError,
     );
   }
 
@@ -154,9 +155,19 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     return runAppleSignInFlow(
       ref: ref,
       context: context,
-      setLoading: (v) => setState(() => _isLoading = v),
-      setError: (msg) => setState(() => _errorMessage = msg),
+      setLoading: _setLoading,
+      setError: _setError,
     );
+  }
+
+  void _setLoading(bool value) {
+    if (!mounted) return;
+    setState(() => _isLoading = value);
+  }
+
+  void _setError(String? message) {
+    if (!mounted) return;
+    setState(() => _errorMessage = message);
   }
 
   @override

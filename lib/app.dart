@@ -16,6 +16,7 @@ import 'providers/locale_provider.dart';
 import 'providers/training_format_provider.dart';
 import 'providers/training_provider.dart';
 import 'services/admob_service.dart';
+import 'services/crash_reporter.dart';
 import 'services/exercise_video_service.dart';
 import 'services/fcm_service.dart';
 import 'services/ios_ad_privacy_service.dart';
@@ -37,14 +38,19 @@ class _GridironAppState extends ConsumerState<GridironApp>
       _startSilentVideoPrefetch();
     });
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await FcmService.requestPermission();
+      await _guarded('startup.fcmPermission', () async {
+        await FcmService.requestPermission();
+      });
       final lang = ref.read(localeProvider).languageCode;
-      await FcmService.syncLanguageTopic(lang);
+      await _guarded(
+        'startup.fcmLanguage',
+        () => FcmService.syncLanguageTopic(lang),
+      );
       if (!AppRemoteConfig.adsEnabled || AppRemoteConfig.appDisabled) return;
-      await IosAdPrivacyService.prepareIfNeeded();
+      await _guarded('startup.att', IosAdPrivacyService.prepareIfNeeded);
       await Future<void>.delayed(const Duration(milliseconds: 800));
       if (!mounted) return;
-      await AdMobService.initialize();
+      await _guarded('startup.admob', AdMobService.initialize);
     });
   }
 
@@ -62,7 +68,20 @@ class _GridironAppState extends ConsumerState<GridironApp>
   }
 
   void _startSilentVideoPrefetch() {
-    unawaited(ExerciseVideoService.startSilentSequentialDownload());
+    unawaited(
+      _guarded(
+        'videos.prefetch',
+        ExerciseVideoService.startSilentSequentialDownload,
+      ),
+    );
+  }
+
+  Future<void> _guarded(String source, Future<void> Function() action) async {
+    try {
+      await action();
+    } catch (e, st) {
+      CrashReporter.record(e, st, fatal: false, reason: source);
+    }
   }
 
   @override
@@ -138,7 +157,7 @@ class _GridironAppState extends ConsumerState<GridironApp>
         return Directionality(
           textDirection:
               locale.languageCode == 'ar' ? TextDirection.rtl : TextDirection.ltr,
-          child: child!,
+          child: child ?? const SizedBox.shrink(),
         );
       },
       theme: AppTheme.darkTheme,

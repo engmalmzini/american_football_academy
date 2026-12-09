@@ -226,7 +226,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen>
                           await ref
                               .read(appConfigProvider.notifier)
                               .setAppDisabled(value);
-                          if (!mounted || !value) return;
+                          if (!context.mounted || !value) return;
                           context.go('/settings');
                         },
                       ),

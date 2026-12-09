@@ -49,3 +49,10 @@ app.*.map.json
 server/private/
 **/*adminsdk*.json
 **/firebase-service-account.json
+
+# Local signing secrets (never commit)
+/secrets/
+*.p12
+*.mobileprovision
+*.pem
+AuthKey_*.p8

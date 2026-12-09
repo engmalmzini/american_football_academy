@@ -5,6 +5,10 @@
 -repackageclasses r8
 -allowaccessmodification
 
+# Keep line numbers so Crashlytics can show the real stack.
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
+
 # Optional Play Core classes referenced by Flutter deferred components.
 -dontwarn com.google.android.play.core.**
 -dontwarn com.google.android.play.core.splitcompat.**

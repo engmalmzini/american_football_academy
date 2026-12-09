@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../l10n/app_localizations.dart';
+import '../../services/crash_reporter.dart';
 import '../../services/local_training_progress_service.dart';
 
 class SplashScreen extends ConsumerStatefulWidget {
@@ -23,17 +24,17 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
 
   Future<void> _initAndNavigate() async {
     await Future.delayed(const Duration(milliseconds: 2000));
-
-    final service = LocalTrainingProgressService();
-    final onboarded = await service.isOnboardingComplete();
-
     if (!mounted) return;
 
-    if (onboarded) {
-      context.go('/home');
-    } else {
-      context.go('/onboarding/format');
+    var onboarded = false;
+    try {
+      onboarded = await LocalTrainingProgressService().isOnboardingComplete();
+    } catch (e, st) {
+      CrashReporter.record(e, st, fatal: false, reason: 'splash.onboarding');
     }
+
+    if (!mounted) return;
+    context.go(onboarded ? '/home' : '/onboarding/format');
   }
 
   @override

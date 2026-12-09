@@ -9,12 +9,24 @@ import 'package:timeago/timeago.dart' as timeago;
 import 'app.dart';
 import 'firebase_options.dart';
 import 'providers/locale_provider.dart';
+import 'services/crash_reporter.dart';
 import 'services/exercise_video_service.dart';
 import 'services/fcm_service.dart';
 
 Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+  await runZonedGuarded(() async {
+    WidgetsFlutterBinding.ensureInitialized();
+    try {
+      await _boot();
+    } catch (e, st) {
+      CrashReporter.record(e, st, fatal: true, reason: 'boot');
+    }
+  }, (error, stack) {
+    CrashReporter.record(error, stack, fatal: true, reason: 'zone');
+  });
+}
 
+Future<void> _boot() async {
   timeago.setLocaleMessages('ar', timeago.ArMessages());
   timeago.setLocaleMessages('en', timeago.EnMessages());
   timeago.setLocaleMessages('fr', timeago.FrMessages());
@@ -32,9 +44,15 @@ Future<void> main() async {
   timeago.setLocaleMessages('vi', timeago.ViMessages());
 
   await _ensureFirebase();
+  await CrashReporter.install();
 
-  final prefs = await SharedPreferences.getInstance();
-  final savedLocaleCode = prefs.getString(LocaleNotifier.storageKey);
+  String? savedLocaleCode;
+  try {
+    final prefs = await SharedPreferences.getInstance();
+    savedLocaleCode = prefs.getString(LocaleNotifier.storageKey);
+  } catch (e, st) {
+    CrashReporter.record(e, st, fatal: false, reason: 'startup.prefs');
+  }
   final systemLocale = WidgetsBinding.instance.platformDispatcher.locale;
   final preloadedLocale = LocaleNotifier.resolveInitialLocale(
     savedLocaleCode,
@@ -52,8 +70,16 @@ Future<void> main() async {
     ),
   );
 
-  unawaited(FcmService.initialize());
-  unawaited(ExerciseVideoService.init());
+  unawaited(_guarded('startup.fcm', FcmService.initialize));
+  unawaited(_guarded('startup.videos', ExerciseVideoService.init));
+}
+
+Future<void> _guarded(String source, Future<void> Function() action) async {
+  try {
+    await action();
+  } catch (e, st) {
+    CrashReporter.record(e, st, fatal: false, reason: source);
+  }
 }
 
 Future<void> _ensureFirebase() async {
@@ -72,10 +98,15 @@ Future<void> _ensureFirebase() async {
       await Firebase.initializeApp(options: expected);
     }
     debugPrint('Firebase project: ${Firebase.app().options.projectId}');
-  } catch (e) {
-    debugPrint('Firebase main initialization info: $e');
+  } catch (e, st) {
+    debugPrint('Firebase main initialization info: $e\n$st');
     if (Firebase.apps.isEmpty) {
-      await Firebase.initializeApp(options: expected);
+      try {
+        await Firebase.initializeApp(options: expected);
+      } catch (e2, st2) {
+        debugPrint('Firebase retry failed: $e2\n$st2');
+        CrashReporter.record(e2, st2, fatal: false, reason: 'startup.firebase');
+      }
     }
   }
 }
