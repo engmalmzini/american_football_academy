@@ -22,7 +22,7 @@ class AppTranslations {
 
   static const ar = {
     'appName': 'Gridiron Academy – أكاديمية كرة القدم الأمريكية',
-    'version': 'الإصدار 1.0.1',
+    'version': 'الإصدار 1.0.2',
     'position_goalkeeper': 'حارس مرمى',
     'position_defender': 'مدافع',
     'position_midfielder': 'لاعب وسط',
@@ -515,7 +515,7 @@ class AppTranslations {
 
   static const en = {
     'appName': 'Gridiron Academy: Football Training',
-    'version': 'Version 1.0.1',
+    'version': 'Version 1.0.2',
     'position_goalkeeper': 'Goalkeeper',
     'position_defender': 'Defender',
     'position_midfielder': 'Midfielder',
